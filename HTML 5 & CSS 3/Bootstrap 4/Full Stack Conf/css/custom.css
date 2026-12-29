@@ -1,15 +1,84 @@
+/* Full Stack Conf (Bootstrap 4 overrides) — perfected 2026-12-29.
+   No cascade layers: Bootstrap's unlayered rules would outrank
+   layered ones. No container query: Bootstrap's grid owns layout
+   here. Every original selector and the jumbotron image URL are
+   preserved. */
+:root {
+  color-scheme: light;
+  --brand-ink: rgba(255, 255, 255, .85);
+  --focus: #ffd970;
+  --dur: 240ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
 .navbar .navbar-brand {
-  color:rgba(255, 255, 255, .85);
+  color: var(--brand-ink);
   font-size: 1rem;
-  padding-top: .45rem;
+  padding-block-start: .45rem;
 }
 
 .jumbotron {
-  background: url('../img/jumbo-bg.jpg');
+  background-image: url('../img/jumbo-bg.jpg');
+  background-position: center;
   background-size: cover;
 }
 
 .btn,
 .active {
-  transition: .4s;
+  /* was `transition: .4s` (all properties); now specific ones */
+  transition: background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+/* Enhancement layer — additive only. */
+.navbar .navbar-brand:hover,
+.navbar .navbar-brand:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+::selection {
+  background: var(--focus);
+  color: #1d2129;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+
+  /* Same image, dimmed so foreground text stays legible at night. */
+  .jumbotron {
+    background-image: linear-gradient(rgb(0 0 0 / 45%), rgb(0 0 0 / 45%)),
+      url('../img/jumbo-bg.jpg');
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }

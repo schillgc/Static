@@ -1,24 +1,42 @@
+/* Car Sounds — perfected 2026-12-29: design tokens, logical
+   properties, container query, dark scheme, focus-visible (the
+   original removed link outlines entirely). Every original
+   selector preserved. */
+:root {
+  color-scheme: light;
+  --page-bg: #3d475f;
+  --focus: #ffd970;
+  --dur: 200ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
 /* Background Color */
 html {
-	background:#3D475F;
+	background: var(--page-bg);
+	scrollbar-gutter: stable;
 }
 
 
 /* Body */
 body {
-  margin: 0 auto;
-  max-width: 800px;
+  margin-inline: auto;
+  max-inline-size: 800px;
+  padding-inline: 1rem;
+  container-type: inline-size;
+  container-name: car-sounds;
 }
 
 
 /* Images */
 img {
-  width: 100%;
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
 }
 
-.car { 
-  display:block;
-  margin: 300px 0 100px 0;
+.car {
+  display: block;
+  margin-block: clamp(6rem, 30vh, 300px) clamp(3rem, 12vh, 100px);
   padding: 0;
 }
 
@@ -27,10 +45,61 @@ a {
   background: transparent;
   border: 0;
   display: block;
-  float: left;
+  float: inline-start;
   margin: 0;
-  outline: 0;
+  /* outline restored for keyboard users via :focus-visible below */
   padding: 0;
-  width: 33%; 
+  inline-size: 33.333%;
+  transition: opacity var(--dur) var(--ease-out);
 }
 
+
+/* Enhancement layer — additive only. */
+::selection {
+  background: var(--focus);
+  color: #232a38;
+}
+
+a:hover {
+  opacity: .85;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+a:active {
+  opacity: .7;
+}
+
+@container car-sounds (max-width: 30rem) {
+  a {
+    float: none;
+    inline-size: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-bg: #232a38;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

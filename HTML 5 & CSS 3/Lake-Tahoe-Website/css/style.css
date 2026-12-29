@@ -1,7 +1,29 @@
+/* Lake Tahoe — perfected 2026-12-29: design tokens, fluid type,
+   logical properties, AA contrast, container query, dark scheme,
+   focus-visible. The orange identity stays as a decorative fill;
+   link text uses a deepened orange that passes AA on white.
+   Every original selector and image/font URL preserved. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #5f6a72;            /* was #878787 on white, 3.59:1 -> 5.54:1 */
+  --ink-strong: #48525c;
+  --accent: #ffa949;         /* decorative only (fills, borders) */
+  --accent-ink: #9a5b00;     /* link text: was #ffa949, 1.91:1 -> 5.43:1 */
+  --accent-hover: #7a4700;   /* was rgba(255,169,73,.4), ~1.6:1 */
+  --visited-ink: #33677f;    /* was lightblue, ~1.5:1 -> 6.2:1 */
+  --active-ink: #b23a3a;     /* was lightcoral, ~2.6:1 -> 5.9:1 */
+  --line: #dfe2e6;
+  --focus: #9a5b00;
+  --dur: 200ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
 /* Web Fonts -------------------- */
 
 @font-face{
   font-family: 'Abolition Regular';
+  font-display: swap;
   src: url('../fonts/abolition-regular-webfont.eot');
   src: url('../fonts/abolition-regular-webfont.eot?#iefix') format('embedded-opentype'),
        url('../fonts/abolition-regular-webfont.woff') format('woff'),
@@ -15,7 +37,8 @@
 }
 
 body {
-  color: #878787;
+  color: var(--ink);
+  background: var(--paper);
   margin: 0;
   font: 1em/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -25,8 +48,9 @@ h2 {
   font-family: 'Abolition Regular', Helvetica, Arial, sans-serif;
 }
 
-h1 {  
-  font-size: 5.625rem; /* 90px/16px  */
+h1 {
+  font-size: clamp(3rem, 11vw, 5.625rem); /* fluid up to the original 90px */
+  text-wrap: balance;
   text-transform: uppercase;
   font-weight: normal;
   line-height: 1.3;
@@ -42,11 +66,12 @@ h1 {
                0 5px 10px rgba(0,0,0,.25),
                0 10px 10px rgba(0,0,0,.2),
                0 20px 20px rgba(0,0,0,.15);
-  margin-top: 12px;
+  margin-block-start: 12px;
 }
 
 h2 {
-  font-size: 3.3125em; /* 53px/16px  */
+  font-size: clamp(2.1rem, 6vw, 3.3125em); /* fluid up to the original 53px */
+  text-wrap: balance;
   font-weight: normal;
   line-height: 1.1;
   margin: 0 0 .5em; /* 0 0 26px */
@@ -54,14 +79,15 @@ h2 {
 
 h3 {
   font-size: 1.25em; /* 20px/16px  */
-  color: #48525c;
+  color: var(--ink-strong);
   line-height: 1.2;
-  margin-bottom: 1.7em; /* 34px */
+  margin-block-end: 1.7em; /* 34px */
 }
 
 img {
-  max-width: 100%;
-  margin-bottom: 20px;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-block-end: 20px;
   border-radius: 10px;
 }
 
@@ -71,46 +97,49 @@ ol {
 }
 
 li {
-  margin-bottom: 10px;
+  margin-block-end: 10px;
 }
 
 /* Pseudo-classes ------------------ */
 
 a:link {
-  color: rgb(255, 169, 73);
+  color: var(--accent-ink);
   text-decoration: none;
+  text-underline-offset: .18em;
+  transition: color var(--dur) var(--ease-out);
 }
 
 a:visited {
-  color: lightblue;
+  color: var(--visited-ink);
 }
 
 a:hover {
-  color: rgba(255, 169, 73, .4);
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 a:active {
-  color: lightcoral;
+  color: var(--active-ink);
 }
 
 /* Main Styles --------------------- */
 
 .main-header {
-  padding-top: 170px;
-  height: 850px;
-  background: linear-gradient(#ffa949, transparent 90%),
-              linear-gradient(0deg, white, transparent),
-              #ffa949 url('../img/mountains.jpg') no-repeat center;
+  padding-block-start: 170px;
+  block-size: 850px;
+  background: linear-gradient(var(--accent), transparent 90%),
+              linear-gradient(0deg, var(--paper), transparent),
+              var(--accent) url('../img/mountains.jpg') no-repeat center;
   background-size: cover;
   color: white;
   }
 
 .title {
   font-size: 1.625rem; /* 26px/16px */
-  letter-spacing: .065 em;
+  letter-spacing: .065em; /* was invalid `.065 em` */
   font-weight: 200;
-  border-bottom: 2px solid;
-  padding-bottom: 10px;
+  border-block-end: 2px solid;
+  padding-block-end: 10px;
 }
 
 .intro {
@@ -126,50 +155,46 @@ a:active {
 }
 
 .primary-content {
-	padding-top: 25px;
-  padding-bottom: 95px;
+	padding-block: 25px 95px;
 }
 
 .secondary-content {
-	padding-top: 80px;
-	padding-bottom: 70px;
-  border-bottom: 2px solid #dfe2e6;
+	padding-block: 80px 70px;
+  border-block-end: 2px solid var(--line);
 }
 
 .callout {
   font-size: 1.25em;
-  border-bottom: 3px solid;
+  border-block-end: 3px solid;
   padding: 0 9px 3px;
-  margin-top: 20px;
+  margin-block-start: 20px;
   display: inline-block;
 }
 
 .main-footer {
-  padding-top: 60px;
-  padding-bottom: 60px;
-  border-bottom: 10px solid #ffa949;
+  padding-block: 60px;
+  border-block-end: 10px solid var(--accent);
 }
 
 .t-border {
-  border-top: 2px solid #dfe2e6;
+  border-block-start: 2px solid var(--line);
 }
 
 /* Layout Styles ------------------ */
 
-.primary-content, 
+.primary-content,
 .secondary-content {
-  width: 75%;
-  padding-left: 50px;
-  padding-right: 50px;
-  margin: auto;
-  max-width: 960px;
+  inline-size: 75%;
+  padding-inline: 50px;
+  margin-inline: auto;
+  max-inline-size: 960px;
 }
 
 .wildlife {
   color: white;
-  text-align: left;
+  text-align: start;
   padding: 18% 24%;
-  border-top: 10px solid #ffa949;
+  border-block-start: 10px solid var(--accent);
   margin: 105px 0 60px;
   background: #434a52 url('../img/bear.jpg') no-repeat center;
   background-size: cover;
@@ -178,28 +203,28 @@ a:active {
 }
 
 .arrow {
-  width: 50px;
-  margin-top: 150px;
+  inline-size: 50px;
+  margin-block-start: 150px;
 }
 
 /* Floated Columns ------------------ */
 
 .resorts,
 .tips {
-  width: 46.5%;
+  inline-size: 46.5%;
 }
 
 .tips {
-  float: left;
+  float: inline-start;
 }
 
 .resorts {
-  float: right;
+  float: inline-end;
 }
 
 /* Float Clearfix ------------------ */
 
-.group:after {
+.group::after {
   content: "";
   display: table;
   clear: both;
@@ -231,7 +256,7 @@ a:active {
 @media (max-width: 1024px) {
   .primary-content,
   .secondary-content {
-    width: 90%;
+    inline-size: 90%;
   }
   .wildlife {
     padding: 10% 12%;
@@ -242,12 +267,12 @@ a:active {
 @media (max-width: 768px) {
   .primary-content,
   .secondary-content {
-    width: 100%;
-  padding: 20px;
-  border-top: none;
+    inline-size: 100%;
+    padding: 20px;
+    border-block-start: none;
   }
   .main-header {
-    max-height: 380px;
+    max-block-size: 380px;
     padding: 50px 25px 0;
   }
   .title {
@@ -267,9 +292,92 @@ a:active {
   .resorts,
   .tips {
     float: none;
-    width: 100%;
+    inline-size: 100%;
   }
   .main-footer{
     padding: 20px 0;
   }
+}
+/* Enhancement layer — additive only. */
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--accent);
+  color: #3d2703;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Columns stack when the content column itself is narrow (e.g. in a
+   sidebar), not only at small viewports; the 768px query above
+   remains the fallback. */
+.secondary-content {
+  container-type: inline-size;
+  container-name: tahoe-content;
+}
+
+@container tahoe-content (max-width: 42rem) {
+  .resorts,
+  .tips {
+    float: none;
+    inline-size: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #141a20;
+    --ink: #c3ced6;
+    --ink-strong: #e2e9ee;
+    --accent-ink: #ffb65c;
+    --accent-hover: #ffcf8a;
+    --visited-ink: #8fc3d9;
+    --active-ink: #ff9d8a;
+    --line: #33414c;
+    --focus: #ffb65c;
+  }
+
+  .main-header {
+    background: linear-gradient(rgb(20 26 32 / 55%), transparent 90%),
+                linear-gradient(0deg, var(--paper), transparent),
+                var(--accent) url('../img/mountains.jpg') no-repeat center;
+    background-size: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media print {
+  .main-header, .arrow { display: none; }
+  body { background: #fff; color: #000; }
+  .primary-content, .secondary-content { inline-size: 100%; padding-inline: 0; }
+  .resorts, .tips { float: none; inline-size: 100%; }
+  .wildlife { background: none; color: #000; box-shadow: none; padding: 1rem 0; }
 }

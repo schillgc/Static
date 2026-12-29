@@ -1,3 +1,31 @@
+/* Typography (CSS Zen Garden design) — perfected 2026-12-29.
+   Palette identity preserved; text colours deepened/lightened to
+   WCAG AA (the bright green #9bc152 stays as a panel fill with dark
+   text on it, 6.98:1, instead of cream text at 1.88:1). Invalid
+   declarations fixed (`font-size 1.777em`, `transition: all 0.4%`),
+   obsolete vendor prefixes dropped, logical properties, fluid
+   headings, container query, dark scheme, focus-visible.
+   Every original selector preserved. */
+:root {
+  color-scheme: light;
+  --paper: #f6f4ec;
+  --ink: #282932;
+  --green: #9bc152;          /* panel fill / bright accent on dark */
+  --green-mid: #81a53d;
+  --green-ink: #4f6b24;      /* green text on paper: 5.51:1 */
+  --on-green: #1b1b21;       /* text on --green: 6.98:1 */
+  --on-green-muted: #2e3d1a; /* secondary text on --green: 5.64:1 */
+  --panel-dark: #1b1b21;
+  --panel-mid: #282932;
+  --on-dark: #f6f4ec;
+  --on-dark-muted: #a8aab8;  /* was #6d6f81 on #1b1b21, 3.46:1 -> 7.43:1 */
+  --on-mid-muted: #b6b8c4;   /* was #6d6f81 on #282932 -> 7.32:1 */
+  --sidebar-line: #47495d;
+  --focus: #4f6b24;
+  --dur: 400ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
 /* css Zen Garden default style v1.02 */
 /* css released under Creative Commons License - http://creativecommons.org/licenses/by-nc-sa/1.0/  */
 
@@ -26,19 +54,17 @@ html {
 	padding: 0;
 }
 body {
-  font-family: 'Alegreya Sans', Verdona, Tahoma, sans-serif;
+  font-family: 'Alegreya Sans', Verdana, Tahoma, sans-serif;
   font-size: 1.25em;
   line-height: 1.6;
 	margin: 0; 
 	padding: 0;
-  color: #282932; 
-	background: #f6f4ec;
+  color: var(--ink);
+	background: var(--paper);
   font-feature-settings: "kern", "liga";
-  -moz-font-feature-settings: "kern", "liga"; /* Firefox */
-  -moz-font-feature-settings: "kern=1", "liga=1"; /* Firefox */
-  -ms-font-feature-settings: "kern", "liga"; /* Internet Explorer */
-  -o-font-feature-settings: "kern", "liga"; /* Opera */
-  -webkit-font-feature-settings: "kern", "liga"; /* Safari and Chrome */
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 p {
@@ -47,28 +73,30 @@ p {
 
 p + p {
   text-indent: 1.5em;
+  text-wrap: pretty;
 }
 
 h1,h2,h3,h4,h5,h6 {
   font-family: 'Alegreya', Georgia, serif;
   font-weight: normal;
   font-style: italic;
-  color: #9bc152;
+  color: var(--green-ink);
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 3.157em;
+  font-size: clamp(2.2em, 6vw, 3.157em);
   line-height: 1.1;
 }
 
 h2 {
-  font-size: 2.369em;
+  font-size: clamp(1.8em, 4.5vw, 2.369em);
   line-height: 1.15;
   margin: 0 0 .54em;
 }
 
 h3 {
-  font-size: 1.777em;
+  font-size: clamp(1.4em, 3.5vw, 1.777em);
   line-height: 1.2;
   margin: .9em 0 .62em;
 }
@@ -81,10 +109,12 @@ li {
 	margin: 0;
 }
 
-a:link { 
+a:link {
 	text-decoration: none;
-  transition: all 0.4s ease;
-
+  text-underline-offset: .18em;
+  transition: color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
 }
 a:visited { 
 	text-decoration: none; 
@@ -95,11 +125,13 @@ a:hover, a:focus, a:active {
 }
 
 abbr {
-font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tohoma, sans-serif;
+font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tahoma, sans-serif;
   text-transform: lowercase;
 }
 
 ::selection {
+  background: var(--green);
+  color: var(--on-green);
 }
 
 
@@ -108,23 +140,19 @@ font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tohoma, sans-serif;
 header {
   padding: 10em 4%;
   text-align: center;
-  animation: fadein 2s;
-  -webkit-animation: fadein 2s; /* Safari and Chrome */
-  -moz-animation: fadein 2s; /* Firefox */
-  -ms-animation: fadein 2s; /* Internet Explorer */
-  -o-animation: fadein 2s; /* Opera */
+  animation: fadein 2s var(--ease-out);
 }
 
 header h1 {
-  font-size: 6.2em;
+  font-size: clamp(2.6em, 11vw, 6.2em);
   font-weight: 900;
-  color: #282932;
+  color: var(--ink);
   margin-bottom: 0;
 }
 
 header h2 {
-  font-family: 'Alegreya Sans', Verdana, Tohoma, sans-serif;
-  font-size 1.777em;
+  font-family: 'Alegreya Sans', Verdana, Tahoma, sans-serif;
+  font-size: 1.777em; /* colon restored (was invalid) */
   letter-spacing: .3em;
   text-transform: uppercase;
   font-style: normal;
@@ -135,8 +163,8 @@ header abbr {
 }
 
 .summary {
-  color: #f6f4ec;
-  background: #9bc152;
+  color: var(--on-green);
+  background: var(--green);
   text-align: center;
   padding: 1.5em 6%;
 }
@@ -153,23 +181,23 @@ header abbr {
   text-indent: 0;
   font-style: normal;
   font-size: 1em;
-  margin-top: .2em;
-  color: #708647;
+  margin-block-start: .2em;
+  color: var(--on-green-muted);
 }
 
 .summary a {
-  font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tohoma, sans-serif;
-  color: #708647;
-  border-bottom: 1px solid #708647;
+  font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tahoma, sans-serif;
+  color: #243312;
+  border-block-end: 1px solid #243312;
 }
 
 .summary a:hover {
-  color: #f6f4ec;
-  border-bottom: 1px solid #f6f4ec;
+  color: var(--on-green);
+  border-block-end: 2px solid var(--on-green);
 }
 
 .preamble, .requirements {
-  background: #1b1b21;
+  background: var(--panel-dark);
   padding: 4em 6%;
 }
 
@@ -179,19 +207,19 @@ header abbr {
 }
 
 .preamble p, .requirements p {
-  max-width: 34rem;
-  margin: 0 auto;
-  color: #f6f4ec;
+  max-inline-size: 34rem;
+  margin-inline: auto;
+  color: var(--on-dark);
 }
 
 .requirements a {
-  color: #f6f4ec;
-  border-bottom: 1px solid #f6f4ec;
+  color: var(--on-dark);
+  border-block-end: 1px solid var(--on-dark);
 }
 
 .requirements a:hover {
-  color: #9bc152;
-  border-bottom: 1px solid #9bc152;
+  color: var(--green);
+  border-block-end: 1px solid var(--green);
 }
 
 .requirements p:last-of-type {
@@ -199,35 +227,35 @@ header abbr {
   text-align: center;
   font-style: italic;
   text-indent: 0;
-  padding-top: 4em;
-  color: #6d6f81;
+  padding-block-start: 4em;
+  color: var(--on-dark-muted);
 }
 
 .requirements p:last-of-type a {
-  color: #9bc152;
-  border-bottom: none;
+  color: var(--green);
+  border-block-end: none;
 }
 
 .requirements p:last-of-type a:hover {
-  color: #f6f4ec;
-  border-bottom: none;
+  color: var(--on-dark);
+  border-block-end: none;
 }
 
 .benefits {
-  background: #282932;
+  background: var(--panel-mid);
   padding: 4em 6%;
 }
 
 .benefits h3 {
   max-width: 34rem;
   margin: 0 auto .62em;
-  color: #8b8d9b;
+  color: #c2c4cf;
 }
 
 .benefits p {
-  max-width: 34rem;
-  margin: 0 auto;
-  color: #6d6f81;
+  max-inline-size: 34rem;
+  margin-inline: auto;
+  color: var(--on-mid-muted);
 }
 
 .explanation, .participation {
@@ -236,14 +264,17 @@ header abbr {
 }
 
 .explanation {
-  float: left;
-  padding: 4em 10% 4em 8%;
+  float: inline-start;
+  padding-block: 4em;
+  padding-inline: 8% 10%;
 }
 
 .participation {
   display: inline-block;
-  padding: 4em 8% 4em 10%;
-  background: #9bc152;
+  padding-block: 4em;
+  padding-inline: 10% 8%;
+  background: var(--green);
+  color: var(--on-green);
 }
 
 .explanation h3, .participation h3 {
@@ -255,52 +286,52 @@ header abbr {
 }
 
 .participation h3 {
-  color: #f6f4ec;
+  color: var(--on-green);
 }
 
 .participation a {
-  color: #282932;
-  border-bottom: 1px solid #282932;
+  color: var(--on-green);
+  border-block-end: 1px solid var(--on-green);
 }
 
 .participation a:hover {
-  color: #f6f4ec;
-  border-bottom: 1px solid #f6f4ec;
+  color: #000000;
+  border-block-end: 2px solid #000000;
 }
 
 .participation p:last-of-type a:nth-of-type(1), .participation p:last-of-type a:nth-of-type(2) {
-    font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tohoma, sans-serif;
+    font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tahoma, sans-serif;
   text-transform: lowercase;
 }
 
 footer {
-  background: #9bc152;
+  background: var(--green);
 }
 
-footer:after {
+footer::after {
   content: " ";
   display: table;
   clear: both;
 }
 
 footer a {
-  float: left;
+  float: inline-start;
   box-sizing: border-box;
   width: 20%;
   text-align: center;
-  background: #9bc152;
-  padding: 1em 0;
-  color: #f6f4ec;
+  background: var(--green);
+  padding-block: 1em;
+  color: var(--on-green);
   letter-spacing: .05em;
 }
 
 footer a:nth-of-type(even) {
-  background: #81a53d;
+  background: var(--green-mid);
 }
 
 footer a:hover {
-  background: #f6f4ec;
-  color: #9bc152;
+  background: var(--paper);
+  color: var(--green-ink);
 }
 
 aside {
@@ -308,23 +339,23 @@ aside {
 }
 
 .sidebar {
-  background: #1b1b21;
-  color: #47495d;
+  background: var(--panel-dark);
+  color: var(--on-dark-muted);
   padding: 4em 0;
   text-align: center;
 }
 
 .design-selection {
-  float: left;
-  width: 60%;
+  float: inline-start;
+  inline-size: 60%;
   font-style: italic;
   box-sizing: border-box;
-  border-right: 1px solid #47495d;
+  border-inline-end: 1px solid var(--sidebar-line);
 }
 
 .design-archives, .zen-resources {
   display: inline-block;
-  width: 40%;
+  inline-size: 40%;
 }
 
 .sidebar h3 {
@@ -332,7 +363,7 @@ aside {
   margin: 0;
   line-height: 1.6;
   padding: .5em 4%;
-  color: #6b6d85;
+  color: var(--on-dark-muted);
 }
 
 .sidebar ul {
@@ -345,32 +376,32 @@ aside {
 }
 
 .sidebar a {
-  font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tohoma, sans-serif;
+  font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tahoma, sans-serif;
   font-style: normal;
-  color: #9bc152;
+  color: var(--green);
   letter-spacing: 0.06em;
 }
 
 .sidebar a:hover {
-  color: #f6f4ec;
+  color: var(--on-dark);
 }
 
 .design-selection a:nth-of-type(even) {
-  font-family: 'Alegreya Sans', Verdana, Tohoma, sans-serif;
+  font-family: 'Alegreya Sans', Verdana, Tahoma, sans-serif;
   letter-spacing: 0;
-  color: #f6f4ec;
+  color: var(--on-dark);
 }
 
 .sidebar a:hover:nth-of-type(even) {
-  color: #47495d;
+  color: var(--green);
 }
 
 .zen-resources h3 {
-  padding-top: .92em;
+  padding-block-start: .92em;
 }
 
 .design-archives a, .zen-resources a {
-  color: #47495d;
+  color: var(--on-dark-muted);
 }
 
 /* Media Queries */
@@ -448,42 +479,42 @@ aside {
   }
 
   .design-selection {
-    width: 100%;
-    border-right: none;
+    inline-size: 100%;
+    border-inline-end: none;
     padding: 0 3%;
   }
 
   .design-selection li:last-of-type {
-    border-bottom: 1px solid #47495d;
-    padding-bottom: 3em;
+    border-block-end: 1px solid var(--sidebar-line);
+    padding-block-end: 3em;
   }
 
   .design-archives {
-    padding-top: 3em;
-    width: 100%;
+    padding-block-start: 3em;
+    inline-size: 100%;
   }
 
   .zen-resources {
-    width: 100%;
+    inline-size: 100%;
   }
 }
 
 @media (min-width: 47em) {
   .benefits {
     position: absolute;
-    float: left;
+    float: inline-start;
     background: none;
-    max-width: 7.5rem;
-    text-align: right;
-    margin-top: 12em;
-    left: 50%;
-    margin-left: -25.5rem;
+    max-inline-size: 7.5rem;
+    text-align: end;
+    margin-block-start: 12em;
+    inset-inline-start: 50%;
+    margin-inline-start: -25.5rem;
   }
 
 .benefits h3 {
     font-size: 1em;
     margin: 0;
-    font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tohoma, sans-serif;
+    font-family: 'Alegreya Sans SC', 'Alegreya Sans', Verdana, Tahoma, sans-serif;
     font-style: normal;
   }
 
@@ -495,47 +526,43 @@ aside {
 
 @media (min-width: 54em) {
   .benefits {
-    max-width: 8rem;
-    margin-top: 12.5em;
-    margin-left: -28rem;
+    max-inline-size: 8rem;
+    margin-block-start: 12.5em;
+    margin-inline-start: -28rem;
   }
 }
 
 @media (min-width: 64.125em) {
   .benefits {
-    max-width: 9.4rem;
-    margin-top: 13.1em;
-    margin-left: -34rem;
+    max-inline-size: 9.4rem;
+    margin-block-start: 13.1em;
+    margin-inline-start: -34rem;
   }
 
   aside {
     position: absolute;
-    top: -26.5em;
-    transition: all 0.4% ease;
-    animation: fadein 2s;
-    -webkit-animation: fadein 2s; /* Safari and Chrome */
-    -moz-animation: fadein 2s; /* Firefox */
-    -ms-animation: fadein 2s; /* Internet Explorer */
-    -o-animation: fadein 2s; /* Opera */
+    inset-block-start: -26.5em;
+    transition: inset-block-start var(--dur) var(--ease-out);
+    animation: fadein 2s var(--ease-out);
   }
 
   aside:hover {
-    top: -1em;
+    inset-block-start: -1em;
   }
 
-  aside:after {
+  aside::after {
     position: absolute;
     content: "+";
     text-align: center;
-    background: #1b1b21;
-    color: #f6f4ec;
+    background: var(--panel-dark);
+    color: var(--on-dark);
     font-size: 20px;
-    width: 30px;
-    height: 30px;
+    inline-size: 30px;
+    block-size: 30px;
     border-radius: 30px;
-    bottom: -0.65em;
-    left: 50%;
-    margin-left: -15px;
+    inset-block-end: -0.65em;
+    inset-inline-start: 50%;
+    margin-inline-start: -15px;
   }
 }
 
@@ -549,8 +576,8 @@ aside {
   }
 
   .benefits {
-    max-width: 12.5rem;
-    margin-left: -41rem;
+    max-inline-size: 12.5rem;
+    margin-inline-start: -41rem;
   }
 
   .explanation h3, .explanation p, .participation h3, .participation p {
@@ -576,7 +603,7 @@ aside {
   }
 
   .benefits {
-    margin-left: -49rem;
+    margin-inline-start: -49rem;
   }
 }
 
@@ -587,26 +614,98 @@ aside {
   to   { opacity: 1; }
 }
 
-/* Firefox */
-@-moz-keyframes fadein {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+
+
+/* Enhancement layer — additive only. */
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
 }
 
-/* Safari and Chrome */
-@-webkit-keyframes fadein {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
-/* Internet Explorer */
-@-ms-keyframes fadein {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+.summary :focus-visible,
+.participation :focus-visible,
+footer :focus-visible {
+  outline-color: var(--on-green);
 }
 
-/* Opera */
-@-o-keyframes fadein {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+.preamble :focus-visible,
+.requirements :focus-visible,
+.sidebar :focus-visible {
+  outline-color: var(--green);
+}
+
+img,
+svg,
+video {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* Sidebar columns stack when the sidebar itself is narrow; the
+   34em viewport query above remains the fallback. */
+.sidebar {
+  container-type: inline-size;
+  container-name: zen-sidebar;
+}
+
+@container zen-sidebar (max-width: 40rem) {
+  .design-selection,
+  .design-archives,
+  .zen-resources {
+    float: none;
+    inline-size: 100%;
+  }
+
+  .design-selection {
+    border-inline-end: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #14151a;
+    --ink: #ece9df;
+    --green-ink: #b5d97e;
+    --focus: #b5d97e;
+  }
+
+  /* Green panels keep dark text in both schemes (already AA). */
+  footer a:hover {
+    background: #ece9df;
+    color: #4f6b24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media print {
+  body { background: #fff; color: #000; font-size: 1em; }
+  header { padding: 2em 4%; animation: none; }
+  .summary, .preamble, .requirements, .benefits, .participation,
+  footer, .sidebar { background: none; color: #000; }
+  .summary p, .preamble p, .requirements p, .benefits p,
+  .participation p, .sidebar a, footer a { color: #000; }
+  aside { position: static; }
+  footer a { float: none; inline-size: auto; }
 }
