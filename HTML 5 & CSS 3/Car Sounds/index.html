@@ -15,9 +15,9 @@
 
 
   <!--Buttons-->
-  <a href="javascript:startCar();"><img src="images/key.png" alt="key"></a>
-  <a href="javascript:honkHorn();"><img src="images/steering-wheel.png" alt="steering wheel"></a>
-  <a href="javascript:peelOut();"><img src="images/nos.png" alt="nos"></a>
+  <a href="#" data-sound="startCar"><img src="images/key.png" alt="key"></a>
+  <a href="#" data-sound="honkHorn"><img src="images/steering-wheel.png" alt="steering wheel"></a>
+  <a href="#" data-sound="peelOut"><img src="images/nos.png" alt="nos"></a>
 
 
   
@@ -29,16 +29,38 @@
 
 
   <!--Javascript-->
-  <script type="text/javascript">
+  <script>
+    "use strict";
+
+    // Play (or replay from the start) one of the page's audio elements.
+    // play() returns a promise in modern browsers; swallow rejections
+    // (e.g. autoplay policy) instead of surfacing unhandled errors.
+    function playSound(id) {
+      const audio = document.getElementById(id);
+      if (!audio) {
+        return;
+      }
+      audio.currentTime = 0;
+      audio.play()?.catch(() => {});
+    }
+
+    // Global names preserved from the original javascript: hrefs.
     function startCar() {
-      document.getElementById('startCar').play();
+      playSound("startCar");
     }
     function honkHorn() {
-      document.getElementById('honkHorn').play();
+      playSound("honkHorn");
     }
     function peelOut() {
-      document.getElementById('peelOut').play();
+      playSound("peelOut");
     }
-  </script>  
+
+    document.querySelectorAll("[data-sound]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        playSound(link.dataset.sound);
+      });
+    });
+  </script>
 </body>
 </html> 
